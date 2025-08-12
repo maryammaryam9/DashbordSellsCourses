@@ -1,0 +1,336 @@
+<div class="container-fluid py-2" style="height: 80vh; overflow-y: none">
+  <div
+    class="custom-scroll"
+    style="background-color: white; border-radius: 46px; height: 78vh"
+  >
+    <div
+      style="
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+        flex-wrap: wrap;
+        margin-left: 2px;
+      "
+    >
+      <div
+        style="
+          color: black;
+          font-weight: 500;
+          font-size: 24px;
+          margin-left: 2px;
+        "
+      >
+        Activities
+      </div>
+
+      <div style="display: flex; gap: 20px; flex-wrap: wrap !important"></div>
+    </div>
+
+    <div
+      class="my-3 marginBottom"
+      style="
+        display: flex;
+        gap: 20px;
+        margin-top: 24px;
+        flex-wrap: wrap;
+        margin-left: 2px;
+      "
+    >
+      <div class="mb-3">
+        <input
+          type="date"
+          class="form-control dateinput custom-black-focus"
+          id="email"
+          [(ngModel)]="filterObj.date"
+          name="date"
+        />
+      </div>
+
+      <select
+        [(ngModel)]="filterObj.selectType"
+        class="form-select custom-hover widthdropdown"
+        aria-label="Default select example"
+      >
+        <option *ngFor="let item of SelectType" [value]="item.value">
+          {{ item.name }}
+        </option>
+      </select>
+
+      <div>
+        <button
+          (click)="Filter()"
+          type="button"
+          class="btn btn-primary"
+          style="
+            background-color: black;
+            border-radius: 10px;
+            width: 100px;
+            height: 42px;
+            font-size: 13px;
+            border: none;
+          "
+        >
+          <span style="color: white; font-weight: 500; font-size: 15px">
+            Filter
+          </span>
+        </button>
+      </div>
+
+      <button
+        *ngIf="isClear"
+        (click)="ClearFilter()"
+        type="button"
+        class="btn btn-primary"
+        style="
+          background-color: black;
+          border-radius: 10px;
+          width: 100px;
+          height: 42px;
+          font-size: 13px;
+          border: none;
+        "
+      >
+        <span style="color: white; font-weight: 500; font-size: 15px">
+          Clear
+        </span>
+      </button>
+    </div>
+
+    <div
+      *ngIf="isLoading == true"
+      class="d-flex justify-content-center align-items-center text-center ;"
+      style="height: 75vh"
+    >
+      <div class="spinner-border text-info custom-spinner" role="status"></div>
+    </div>
+
+    <div *ngIf="masterActivityList.length == 0 && isLoading == false">
+      <div
+        style="
+          height: 420px;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+        "
+      >
+        <p style="padding: 0px; margin: 0px; font-weight: 600">
+          Not Found Anything
+        </p>
+      </div>
+    </div>
+
+    <div
+      class="custom-scroll tableStyle"
+      *ngIf="isLoading == false && masterActivityList.length > 0"
+    >
+      <div class="table-responsive table custom-scroll">
+        <table class="table table-hover table-borderless activity-table">
+          <thead>
+            <tr>
+              <th style="width: 10%">#</th>
+              <th style="width: 10%">Date</th>
+              <th style="width: 10%">Time</th>
+              <th style="width: 10%">Type</th>
+              <th style="width: 10%">Address</th>
+              <th style="width: 10%">User Name</th>
+              <th style="width: 10%">Location</th>
+              <th style="width: 5%" class="text-end">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of filteredActivityList; index as i">
+              <td>{{ i + 1 }}</td>
+              <td>{{ item.date | date : "shortDate" || "-" }}</td>
+              <td>{{ item.time ? convertTo12Hour(item.time) : "-" }}</td>
+              <td>{{ item.type == "checkIn" ? "CheckIn" : "CheckOut" }}</td>
+              <td class="textControl">{{ item.address || "-" }}</td>
+              <td class="textControl">{{ item.userId?.name || "-" }}</td>
+              <td class="textControl">
+                <button
+                  [disabled]="!item.lat || !item.long"
+                  (click)="redirectToMap(item.lat, item.long)"
+                  type="button"
+                  class="btn btn-sm location-btn"
+                  [ngClass]="{ 'disabled-btn': !item.lat || !item.long }"
+                >
+                  Location
+                </button>
+              </td>
+              <td class="text-end">
+                <button class="btn btn-sm" (click)="deleteActivity(item)">
+                  <span
+                    class="material-icons"
+                    style="font-size: 24px; color: black"
+                    >delete</span
+                  >
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div *ngIf="filteredActivityList.length == 0 && !isLoading">
+          <div class="no-data">
+            <p>Not Found Anything</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal -->
+<div
+  class="modal fade"
+  tabindex="-1"
+  data-bs-backdrop="false"
+  aria-labelledby="exampleModalLabel"
+  aria-hidden="true"
+  id="exampleModal"
+  #exampleModalRef
+>
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5
+          class="modal-title"
+          id="exampleModalLabel"
+          style="font-size: 16px; font-weight: 500"
+        >
+          {{ iscreate ? "Create Activity" : "Update Activity" }}
+        </h5>
+        <button
+          (click)="resetform()"
+          type="button"
+          class="btn-close btn-close-white"
+          data-bs-dismiss="modal"
+          aria-label="Close"
+        ></button>
+      </div>
+      <div class="modal-body">
+        <form autocomplete="off">
+          <div class="mb-3">
+            <label for="date" class="form-label">Date</label>
+            <input
+              type="date"
+              class="form-control custom-black-focus"
+              id="email"
+              [(ngModel)]="Activity.date"
+              name="date"
+            />
+          </div>
+          <div class="mb-3">
+            <label for="time" class="form-label">Time</label>
+            <input
+              type="time"
+              class="form-control custom-black-focus"
+              id="password"
+              [(ngModel)]="Activity.time"
+              name="time"
+              placeholder="Time"
+            />
+          </div>
+          <div class="mb-3">
+            <label for="time" class="form-label">Activity</label>
+            <select
+              class="form-select custom-black-focus"
+              id="status"
+              [(ngModel)]="Activity.type"
+              name="type"
+            >
+              <option value="checkIn">CheckIn</option>
+              <option value="checkOut">CheckOut</option>
+            </select>
+          </div>
+          <div
+            style="display: flex; justify-content: space-between; width: 100%"
+          >
+            <div class="mb-3">
+              <label for="Latitude" class="form-label">Latitude</label>
+              <input
+                min="0"
+                type="number"
+                class="form-control custom-black-focus"
+                id="email"
+                [(ngModel)]="Activity.lat"
+                name="Latitude"
+              />
+            </div>
+
+            <div class="mb-3">
+              <label for="Longitude" class="form-label">Longitude</label>
+              <input
+                min="0"
+                type="number"
+                class="form-control custom-black-focus"
+                id="email"
+                [(ngModel)]="Activity.long"
+                name="Longitude"
+              />
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="address" class="form-label">Address</label>
+            <textarea
+              rows="3"
+              type="text"
+              class="form-control custom-black-focus"
+              id="address"
+              [(ngModel)]="Activity.address"
+              name="address"
+            >
+            </textarea>
+          </div>
+
+          <div class="mb-3">
+            <label for="user" class="form-label">Select User</label>
+            <select
+              class="form-select custom-black-focus"
+              id="user"
+              [(ngModel)]="Activity.userId"
+              name="user"
+            >
+              <option *ngFor="let item of filteredUserList" [value]="item._id">
+                {{ item.name }}
+              </option>
+            </select>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button
+          (click)="resetform()"
+          type="button"
+          style="
+            background-color: black;
+            border-radius: 10px;
+            width: 70px;
+            height: 42px;
+            font-size: 13px;
+            border: none;
+            color: white;
+          "
+          data-bs-dismiss="modal"
+        >
+          Close
+        </button>
+        <button
+          (click)="createAcitivity()"
+          type="button"
+          style="
+            background-color: black;
+            border-radius: 10px;
+            width: 100px;
+            height: 42px;
+            font-size: 13px;
+            border: none;
+            color: white;
+          "
+        >
+          {{ iscreate ? "Create Activity" : "Update Activity" }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

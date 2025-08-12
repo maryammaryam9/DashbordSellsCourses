@@ -1,0 +1,115 @@
+/* Animation */
+@keyframes slideInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-in {
+  animation: slideInUp 0.7s ease-out;
+}
+
+/* Layout */
+.login-wrapper {
+  height: 100vh;
+  background: #1B5E20;
+  color: #ffffff;
+  font-family: 'Segoe UI', sans-serif;
+  padding: 20px;
+}
+
+.login-box {
+  background-color:  white;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 420px;
+  color: white;
+box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Headings */
+h2 {
+  color: black;
+   margin-bottom: 9px;
+  font-weight: 600;
+}
+
+/* Labels */
+label {
+  font-weight: 500;
+  color:  #1B5E20;
+   margin-bottom: 9px;
+    cursor: pointer;
+}
+
+/* Input Icons */
+.input-icon {
+  position: relative;
+}
+
+.input-icon input.form-control {
+  background-color:   white;
+  border: 1px solid   gray;
+  color: #1B5E20;
+  border-radius: 10px;
+  padding: 12px 40px 12px 12px;
+  font-size: 15px;
+}
+input:focus{
+   border: 1px solid #1B5E20 !important;
+}
+.input-icon-absolute {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #888;
+  font-size: 16px;
+}
+
+input.form-control:focus {
+  // border-color:  black;
+  // outline: none;
+  // box-shadow: 0 0 5px rgba(255, 255, 255, 0.2);
+}
+
+/* Button */
+.btn-login {
+  background-color:#1B5E20;
+  color: white;
+  font-weight: bold;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.btn-login:hover {
+  // background: linear-gradient(135deg, #ffffff, #bbbbbb); /* Gradient */
+  // color: #000000;
+  // transform: translateY(-2px) scale(1.03);
+  // box-shadow: 0 6px 10px rgba(255, 255, 255, 0.2);
+}
+
+#particles-js {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: #0f0f0f;
+  z-index: -1;
+}
+
+.login-wrapper {
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+  padding: 20px;
+  color: #fff;
+}

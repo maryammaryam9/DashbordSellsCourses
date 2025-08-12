@@ -1,0 +1,47 @@
+.sidebar {
+  width: 250px;
+  background-color: #1e6d99;
+  color: white;
+}
+.material-icons{
+ display: none;
+}
+
+@media (max-width: 1500px) {
+  .sidebar {
+    position: absolute;
+    z-index: 999;
+    height: 100vh;
+    top: 0;
+    left: 0;
+  }
+  .material-icons{
+ display: block;
+  z-index: 23;
+}
+}
+
+.logout-btn {
+  cursor: pointer;
+  border: 1px solid #1b5e20;
+  background: white;
+color: #1b5e20 ;
+  font-weight: 600;
+  width: 150px;
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   height: 42px;
+  border-radius: 8px;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.logout-btn:hover {
+  background-color: rgba(76, 175, 80, 0.9) !important; /* Light green with 20% opacity */
+  box-shadow: 0 0 10px rgba(76, 175, 80, 0.3) !important; /* Optional glow effect */
+   color: white ;
+}
+
+
+
+

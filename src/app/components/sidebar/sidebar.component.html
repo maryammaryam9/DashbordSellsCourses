@@ -1,0 +1,28 @@
+<div class="sidebar">
+  <div class="sidebar-wrapper">
+    <div class="logo-container">
+      <img
+        [routerLink]="['/dashboard']"
+        src="../../../assets/logo.png"
+        style="height: 100px; height: 100px"
+        alt="Logo"
+        class="logo-img"
+        (click)="onItemClick()"
+      />
+    </div>
+
+    <ul class="nav-list">
+      <li *ngFor="let item of menuItems" class="nav-item">
+        <a
+          [routerLink]="[item.path]"
+          routerLinkActive="active"
+          class="nav-link"
+          (click)="onItemClick()"
+        >
+          <i class="material-icons me-2">{{ item.icon }}</i>
+          <p class="mb-0">{{ item.title }}</p>
+        </a>
+      </li>
+    </ul>
+  </div>
+</div>

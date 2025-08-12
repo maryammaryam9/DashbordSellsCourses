@@ -1,0 +1,17 @@
+.titletext{
+     font-size: 18px;
+      color: #1b5e20 !important;
+}
+@media screen and (max-width: 576px) {
+.titletext{
+     font-size: 15px;
+}
+.spinner-border{
+  width: 20px;
+   height: 20px;
+    position: relative;
+    top: 10px;
+     color: #1b5e20 !important;
+      
+}
+}

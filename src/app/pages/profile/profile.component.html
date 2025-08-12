@@ -1,0 +1,249 @@
+<div
+  class="profile-container row profile-main-container"
+  style="display: flex; align-items: center; margin-left: 3px"
+>
+  <!-- Profile Info Section -->
+  <div class="profile-card col-lg-8 col-md-12 mb-3 widthcard">
+    <div class="card text-white h-100 border-0">
+      <div
+        class="card-header d-flex justify-content-between align-items-center border-0"
+      >
+        <h3 class="m-0">Profile</h3>
+        <button class="logout-btn" (click)="logout()">Logout</button>
+      </div>
+
+      <div class="card-body px-0 mx-0">
+        <div
+          class="flex-container"
+          style="display: flex; justify-content: space-between; color: #1b5e20"
+        >
+          <span class="label">{{ user.name }}</span>
+          <span class="value">{{ user.email }}</span>
+        </div>
+
+        <div
+          class="edit-btn-container text-end mt-3 mx-auto"
+          style="display: flex; justify-content: center; align-items: center"
+        >
+          <button
+            (click)="edit()"
+            data-bs-toggle="modal"
+            data-bs-target="#exampleModal"
+            style="
+              background-color: #1b5e20;
+              border-radius: 10px;
+              padding-inline: 20px;
+              color: white;
+              padding-block: 10px;
+              border: none;
+            "
+          >
+            Edit Profile
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Profile Image Section -->
+  <div
+    style="position: relative; top: -10px"
+    class="profile-image-card widthcard col-lg-4 col-md-12 d-flex justify-content-center align-items-center margintop"
+  >
+    <div
+      class="card text-white w-100 d-flex justify-content-center align-items-center border-0"
+    >
+      <img
+        *ngIf="!user.image"
+        src="../../../assets/thumbnail.png"
+        alt="Profile"
+        style="
+          width: 130px;
+          height: 130px;
+          position: relative;
+          top: -90px;
+          border-radius: 360px;
+        "
+      />
+      <img
+        *ngIf="user.image"
+        [src]="url + user.image"
+        alt="Profile"
+        style="
+          width: 130px;
+          height: 130px;
+          border-radius: 360px;
+          position: relative;
+          top: -90px;
+        "
+      />
+    </div>
+  </div>
+</div>
+
+<!-- Modal -->
+<div
+  class="modal fade"
+  tabindex="-1"
+  id="exampleModal"
+  #exampleModalRef
+  data-bs-backdrop="false"
+  aria-labelledby="exampleModalLabel"
+  aria-hidden="true"
+>
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header" style="background-color: #1b5e20; color: white">
+        <h5
+          class="modal-title"
+          id="exampleModalLabel"
+          style="font-size: 16px; font-weight: 500; margin: 0px; padding: 0px"
+        >
+          Edit Profile
+        </h5>
+        <button
+          (click)="resetform()"
+          type="button"
+          class="btn-close btn-close-white"
+          data-bs-dismiss="modal"
+          aria-label="Close"
+        ></button>
+      </div>
+      <div class="modal-body">
+        <form autocomplete="off">
+          <div class="d-flex justify-content-center">
+            <div class="row tw-justify-center tw-flex tw-items-center">
+              <div class="form-group">
+                <div
+                  *ngIf="profile.image !== ''"
+                  style="
+                    height: 100px;
+                    width: 100px;
+                    background-color: #f4f3ef;
+                    border-radius: 10px;
+                    cursor: pointer;
+                    margin-top: 20px;
+                    cursor: pointer;
+                  "
+                >
+                  <img
+                    (click)="addImage()"
+                    style="
+                      border-radius: 10px;
+                      cursor: pointer;
+                      width: 100px;
+                      height: 100px;
+                    "
+                    [src]="url + profile.image"
+                  />
+                </div>
+                <div
+                  *ngIf="profile.image == ''"
+                  style="
+                    height: 100px;
+                    width: 100px;
+                    background-color: #f4f3ef;
+                    border-radius: 10px;
+                    cursor: pointer;
+                    margin-top: 20px;
+                  "
+                  (click)="addImage()"
+                >
+                  <div
+                    class="d-flex justify-content-center"
+                    style="padding-top: 10px"
+                  >
+                    <img
+                      style="
+                        height: 80px;
+                        background-color: #f4f3ef;
+                        border-radius: 10px;
+                        cursor: pointer;
+                      "
+                      src="assets/thumbnail.png"
+                    />
+                  </div>
+                </div>
+                <input
+                  type="file"
+                  style="cursor: pointer; display: none !important"
+                  id="addImage"
+                  required
+                  placeholder="Choose File"
+                  (change)="upload($event)"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="username" class="form-label">Name</label>
+            <input
+              type="text"
+              class="form-control custom-black-focus"
+              id="username"
+              [(ngModel)]="profile.name"
+              name="name"
+            />
+          </div>
+
+          <div class="mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input
+              disabled="true"
+              type="email"
+              class="form-control custom-black-focus"
+              id="email"
+              [(ngModel)]="profile.email"
+              name="email"
+            />
+          </div>
+          <div class="mb-3">
+            <label for="password" class="form-label">Password</label>
+            <input
+              type="password"
+              class="form-control custom-black-focus"
+              id="password"
+              [(ngModel)]="profile.password"
+              name="password"
+              placeholder="*****"
+            />
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button
+          (click)="resetform()"
+          type="button"
+          style="
+            background-color: #1b5e20;
+            border-radius: 10px;
+            width: 70px;
+            height: 42px;
+            font-size: 13px;
+            border: none;
+            color: white;
+          "
+          data-bs-dismiss="modal"
+        >
+          Close
+        </button>
+        <button
+          (click)="updateAdmin()"
+          type="button"
+          style="
+            background-color: #1b5e20;
+            border-radius: 10px;
+            width: 100px;
+            height: 42px;
+            font-size: 13px;
+            border: none;
+            color: white;
+          "
+        >
+          Edit Profile
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

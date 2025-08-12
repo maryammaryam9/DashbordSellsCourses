@@ -1,0 +1,27 @@
+/* You can add global styles to this file, and also import other style files */
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none !important;
+}input:focus,
+textarea:focus,
+select:focus {
+  outline: none !important;
+  box-shadow: none !important;
+  border-color:  black !important; /* Optional: reset to default border */
+}
+.custom-black-focus:focus {
+  outline: none !important;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.2) !important;
+  border-color: #444 !important;
+}
+
+
+
+::ng-deep .modal-backdrop,
+::ng-deep .modal-backdrop.show {
+  display: none !important;
+  z-index: 0 !important;
+}

@@ -1,0 +1,350 @@
+/* .scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+} */
+.form-control, .is-focused .form-control{
+  background-image: none;
+}
+
+#scrollbar1::-webkit-scrollbar {
+  width: 16px;
+}
+@import '~@angular/material/prebuilt-themes/indigo-pink.css';
+
+#scrollbar1::-webkit-scrollbar-track {
+  border-radius: 8px;
+  background-color: #e7e7e7;
+  border: 1px solid #cacaca;
+}
+
+#scrollbar1::-webkit-scrollbar-thumb {
+  border-radius: 8px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+  background-color: rgb(203, 203, 203);
+}
+
+.button-container {
+  width: 81%;
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 30px;
+  background-color: white;
+}
+
+.button-container button {
+  /* background-color: #F5F5F5; */
+  color: #606060;
+  border: none;
+  background-color: white;
+  width: 25%;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.button-container button.active-btn {
+  /* background-color: #3F789B; */
+  /* color: white; */
+  border-bottom: 2px solid #3f789b;
+  font-weight: bold;
+  color: #2e4765;
+  margin-top: 5px;
+}
+.dropdown-toggle .fas {
+  margin-left: 5px;
+  /* Add any other custom styles here */
+}
+
+
+
+.custom-spinner {
+  border-color: black;
+  border-right-color: transparent;
+  width: 70px;
+  height: 70px;
+}
+
+.custom-scroll {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE 10+ */
+}
+
+.custom-scroll::-webkit-scrollbar {
+  display: none; /* Chrome, Safari */
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
+
+.active{
+  background-color: black; 
+  border-radius: 10px;    
+    width: 150px;
+  height: 42px;
+   color: white;
+  font-weight: 500;
+   font-size: 14px;
+  border: none;
+   display: flex;
+   justify-content: center;
+   align-items: center;
+    cursor: pointer;
+}
+.Inactive{
+ border: 2px solid  black; 
+  border-radius: 10px; 
+   background-color: white;   
+   width: 150px;
+   height: 42px;
+   color: black;
+  font-weight: 500;
+   font-size: 14px;
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   cursor: pointer;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
+
+
+.textControl {
+  max-width: 100px;       
+  white-space: nowrap;    
+  overflow: hidden;     
+  text-overflow: ellipsis;
+}
+
+// th{
+//    display: flex;
+//    height: 60px;
+//     justify-content: flex-start;
+//       align-items: center;
+// }
+ th{
+  //  background-color:  blue;
+    padding-inline: 20px;
+    text-align: left;
+     background-color:  black;
+     color: white;
+ }
+ td{
+  text-align: left;
+   padding-inline: 20px;
+   vertical-align: middle;
+ }
+  
+.form-select.custom-hover option:hover {
+  background-color: black;
+  color: white;
+}
+/* Ensure table is scrollable and looks good on small screens */
+.table-responsive {
+  max-height: 80vh;
+  overflow-x: auto;
+  overflow-y: auto;
+  // border-radius: 8px;
+}
+
+.activity-table {
+  min-width: 900px;
+  border-collapse: collapse;
+}
+
+thead tr {
+  background-color: black;
+  color: white;
+  height: 60px;
+  text-align: center;
+}
+
+th, td {
+  text-align: center;
+  vertical-align: middle;
+  padding: 0.75rem;
+  white-space: nowrap;
+  font-size: 0.95rem;
+}
+
+tbody tr {
+  border-bottom: 1px solid #dee2e6;
+}
+
+.location-btn {
+  background-color: black;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  width: 100px;
+  height: 40px;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.disabled-btn {
+  background-color: gray !important;
+  cursor: not-allowed;
+}
+
+.no-data {
+  height: 420px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 600;
+}
+
+.custom-scroll::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 5px;
+}
+
+.custom-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+
+ th{
+  //  background-color:  blue;
+    padding-inline: 20px;
+    text-align: left;
+     background-color:  black;
+     color: white;
+ }
+ td{
+  text-align: left;
+   padding-inline: 20px;
+   vertical-align: middle;
+ }
+  
+.form-select.custom-hover option:hover {
+  background-color: black;
+  color: white;
+}
+/* Ensure table is scrollable and looks good on small screens */
+.table-responsive {
+  max-height: 80vh;
+  overflow-x: auto;
+  overflow-y: auto;
+  // border-radius: 8px;
+}
+
+.activity-table {
+  min-width: 900px;
+  border-collapse: collapse;
+}
+
+thead tr {
+  background-color: black;
+  color: white;
+  height: 60px;
+  text-align: center;
+}
+
+th, td {
+  text-align: center;
+  vertical-align: middle;
+  padding: 0.75rem;
+  white-space: nowrap;
+  font-size: 0.95rem;
+}
+
+tbody tr {
+  border-bottom: 1px solid #dee2e6;
+}
+
+.location-btn {
+  background-color: black;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  width: 100px;
+  height: 40px;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.disabled-btn {
+  background-color: gray !important;
+  cursor: not-allowed;
+}
+
+.no-data {
+  height: 420px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 600;
+}
+
+.custom-scroll::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 5px;
+}
+
+.custom-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.smallspinner{
+   width: 20px;
+    height: 20px;
+    position: absolute;
+}.Font{
+              background-color: black;
+                border-radius: 10px;
+                width: 120px;
+                height: 42px;
+                border: none;
+                 font-size: 15px;
+
+    
+}
+
+
+@media screen and (min-width: 768px) and (max-width: 1024px) {
+ 
+  
+
+.Font {
+  background-color: black;
+  border-radius: 10px;
+  width: 120px;
+  height: 42px;
+  border: none;
+  color: white;
+}
+
+.small-font {
+  width: 80px;
+  height: 42px;
+   font-size: 13px;
+}
+
+.large-font {
+  width: 120px;
+  height: 42px;
+}
+
+}
+
+

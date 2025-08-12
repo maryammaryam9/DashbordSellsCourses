@@ -1,0 +1,245 @@
+<div class="container-fluid py-2" style="height: 80vh; overflow-y: none">
+  <div
+    class="custom-scroll"
+    style="background-color: white; border-radius: 46px; height: 78vh"
+  >
+    <div style="display: flex; justify-content: space-between; width: 100%">
+      <div
+        style="
+          color: black;
+          font-weight: 500;
+          font-size: 24px;
+          margin-left: 10px;
+        "
+      >
+        Reports
+      </div>
+    </div>
+
+    <div class="row p-0 m-0">
+      <!-- Left Column: Year, Month, Filter, Clear -->
+      <div class="col-lg-7 col-md-12 col-sm-12 py-3">
+        <div class="row g-3 align-items-end">
+          <div class="col">
+            <label for="year" class="form-label">Year</label>
+            <select
+              id="year"
+              (click)="loadYearsOnClick()"
+              [(ngModel)]="filterObj.year"
+              class="form-select"
+              style="height: 40px"
+            >
+              <option *ngFor="let item of YearList" [value]="item.value">
+                {{ item.name }}
+              </option>
+            </select>
+          </div>
+
+          <div class="col">
+            <label for="month" class="form-label">Month</label>
+            <select
+              id="month"
+              (click)="SelectMonth()"
+              [(ngModel)]="filterObj.month"
+              class="form-select"
+              style="height: 40px"
+            >
+              <option *ngFor="let item of monthList" [value]="item.value">
+                {{ item.name }}
+              </option>
+            </select>
+          </div>
+
+          <div class="col d-flex gap-2">
+            <button
+              (click)="Filter()"
+              type="button"
+              class="btn"
+              style="color: white"
+              [ngClass]="['Font', isClear ? 'small-font' : 'large-font']"
+            >
+              Get Data
+            </button>
+
+            <button
+              *ngIf="isClear"
+              (click)="ClearFilter()"
+              type="button"
+              style="color: white"
+              class="btn Font small-font"
+              [ngClass]="['Font', isClear ? 'small-font' : 'large-font']"
+            >
+              Clear
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: CheckIn / CheckOut Cards -->
+      <div class="col-lg-5 col-md-12 col-sm-12 py-3">
+        <div class="row g-3">
+          <!-- CheckIn Card -->
+          <div class="col-6" style="position: relative">
+            <div class="card bg-dark shadow-sm border-0 text-center">
+              <div class="card-body" style="height: 80px">
+                <div class="d-flex justify-content-between align-items-center">
+                  <a routerLink="/users" class="text-decoration-none">
+                    <i class="material-icons text-white">login</i>
+                  </a>
+                  <p
+                    class="text-white fw-semibold mb-1"
+                    style="font-size: 12px"
+                  >
+                    CheckIn
+                  </p>
+                </div>
+
+                <!-- CheckIn Value or Spinner -->
+                <div *ngIf="!isLoading; else checkInSpinner">
+                  <h3
+                    class="fw-bold text-white text-end"
+                    style="font-size: 12px"
+                  >
+                    {{ totalCheckIn }}
+                  </h3>
+                </div>
+                <ng-template #checkInSpinner>
+                  <div class="d-flex justify-content-end">
+                    <div
+                      class="spinner-border text-white smallspinner"
+                      role="status"
+                      style="margin-top: 2px"
+                    ></div>
+                  </div>
+                </ng-template>
+              </div>
+            </div>
+          </div>
+
+          <!-- CheckOut Card -->
+          <div class="col-6">
+            <div class="card bg-dark shadow-sm border-0 text-center">
+              <div class="card-body" style="height: 80px">
+                <div class="d-flex justify-content-between align-items-center">
+                  <a routerLink="/users" class="text-decoration-none">
+                    <i class="material-icons text-white">logout</i>
+                  </a>
+                  <p
+                    class="text-white fw-semibold mb-1"
+                    style="font-size: 12px"
+                  >
+                    CheckOut
+                  </p>
+                </div>
+
+                <!-- CheckOut Value or Spinner -->
+                <div *ngIf="!isLoading; else checkOutSpinner">
+                  <h3
+                    class="fw-bold text-white text-end"
+                    style="font-size: 12px"
+                  >
+                    {{ totalCheckOut }}
+                  </h3>
+                </div>
+                <ng-template #checkOutSpinner>
+                  <div class="d-flex justify-content-end">
+                    <div
+                      class="spinner-border text-white smallspinner"
+                      role="status"
+                      style="margin-top: 2px"
+                    ></div>
+                  </div>
+                </ng-template>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div
+      *ngIf="isLoading == true"
+      class="d-flex justify-content-center align-items-center text-center ;"
+      style="height: 75vh"
+    >
+      <!-- <img src="/assets/loaderpic.gif" style="height: 15vh" /> -->
+      <div class="spinner-border text-info custom-spinner" role="status">
+        <!-- <span class="sr-only">Loading...</span> -->
+      </div>
+    </div>
+
+    <div *ngIf="masterActivityList.length == 0 && isLoading == false">
+      <div
+        style="
+          height: 420px;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+        "
+      >
+        <p style="padding: 0px; margin: 0px; font-weight: 600">
+          Not Found Anything
+        </p>
+      </div>
+    </div>
+    <div
+      class="custom-scroll"
+      *ngIf="isLoading == false && masterActivityList.length > 0"
+      style="
+        width: 100%;
+        border: 1px solid black;
+        margin-top: 10px;
+        height: 80%;
+
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      "
+    >
+      <div class="table-responsive custom-scroll">
+        <table class="table table-hover table-borderless activity-table">
+          <thead>
+            <tr>
+              <th style="width: 10%">#</th>
+              <th style="width: 10%">Date</th>
+              <th style="width: 10%">Time</th>
+              <th style="width: 10%">Type</th>
+              <th style="width: 10%">Address</th>
+              <th style="width: 10%">User Name</th>
+              <th style="width: 10%">Location</th>
+              <!-- <th style="width: 5%" class="text-end">Actions</th> -->
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of filteredActivityList; index as i">
+              <td>{{ i + 1 }}</td>
+              <td>{{ item.date | date : "shortDate" || "-" }}</td>
+              <td>{{ item.time ? convertTo12Hour(item.time) : "-" }}</td>
+              <td>{{ item.type == "checkIn" ? "CheckIn" : "CheckOut" }}</td>
+              <td class="textControl">{{ item.address || "-" }}</td>
+              <td class="textControl">{{ item.userId?.name || "-" }}</td>
+              <td class="textControl">
+                <button
+                  [disabled]="!item.lat || !item.long"
+                  (click)="redirectToMap(item.lat, item.long)"
+                  type="button"
+                  class="btn btn-sm location-btn"
+                  [ngClass]="{ 'disabled-btn': !item.lat || !item.long }"
+                >
+                  Location
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div *ngIf="filteredActivityList.length == 0 && !isLoading">
+          <div class="no-data">
+            <p>Not Found Anything</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

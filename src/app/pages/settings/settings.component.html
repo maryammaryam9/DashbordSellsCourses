@@ -1,0 +1,72 @@
+<!-- <div> -->
+<div class="settingMian-container">
+  <!-- Privacy Policy -->
+  <div
+    class="col mr-1"
+    style="background-color: #ffffff; border-radius: 10px; padding: 20px"
+  >
+    <div
+      *ngIf="isLoading"
+      class="d-flex left justify-content-center align-items-center"
+      style="height: 50vh; width: 100%"
+    >
+      <div class="spinner-border" style="color: #1b5e20" role="status"></div>
+    </div>
+
+    <div *ngIf="!isLoading">
+      <label class="fw-bold mb-3" style="color: #1b5e20">Privacy Policy</label>
+      <ckeditor
+        placeholder="pp"
+        [editor]="Editor"
+        [config]="ppConfig"
+        [(ngModel)]="settings.pp"
+      ></ckeditor>
+    </div>
+  </div>
+
+  <!-- Terms and Conditions -->
+  <div
+    class="col ml-1 col-sm-12 mt-4 py-3"
+    style="background-color: #ffffff; border-radius: 10px; padding: 20px"
+  >
+    <div
+      *ngIf="isLoading"
+      class="right d-flex justify-content-center align-items-center"
+      style="height: 50vh; width: 100%"
+    >
+      <div class="spinner-border" style="color: #1b5e20" role="status"></div>
+    </div>
+
+    <div *ngIf="!isLoading">
+      <label class="fw-bold mb-3" style="color: #1b5e20"
+        >Terms and Conditions</label
+      >
+      <ckeditor
+        [editor]="Editor"
+        [config]="tncConfig"
+        [(ngModel)]="settings.tnc"
+      ></ckeditor>
+    </div>
+  </div>
+</div>
+<div class="mx-3">
+  <button
+    *ngIf="!isLoading"
+    (click)="saveText()"
+    type="button"
+    data-bs-toggle="modal"
+    data-bs-target="#exampleModal"
+    style="
+      background-color: #1b5e20;
+      border-radius: 10px;
+      width: 150px;
+      height: 42px;
+      font-size: 13px;
+      border: none;
+      margin-bottom: 20px;
+    "
+  >
+    <span style="color: white; font-weight: 500; font-size: 15px">Save </span>
+  </button>
+</div>
+<!-- </div> -->

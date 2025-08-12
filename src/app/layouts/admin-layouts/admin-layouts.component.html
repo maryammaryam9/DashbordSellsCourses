@@ -1,0 +1,30 @@
+<div style="display: flex; height: 100vh; overflow: hidden; position: relative">
+  <!-- Sidebar -->
+  <div *ngIf="isSidebarOpen || !isMobile" #sidebarWrapper>
+    <app-sidebar (itemClicked)="onSidebarItemClicked()"></app-sidebar>
+  </div>
+
+  <!-- Overlay for blur effect -->
+  <div
+    *ngIf="isSidebarOpen && isMobile"
+    class="overlay"
+    (click)="toggleSidebar()"
+  ></div>
+
+  <!-- Right Section -->
+  <div class="right-section">
+    <div #navbarWrapper>
+      <app-navbar
+        [showMenuIcon]="shouldShowToggleIcon"
+        (toggle)="toggleSidebar()"
+      ></app-navbar>
+    </div>
+
+    <div
+      class="main-content"
+      style="padding: 0px !important; margin: 0px !important"
+    >
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,235 @@
+/* .scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+} */
+.form-control, .is-focused .form-control{
+  background-image: none;
+}
+
+#scrollbar1::-webkit-scrollbar {
+  width: 16px;
+}
+@import '~@angular/material/prebuilt-themes/indigo-pink.css';
+
+
+.custom-th {
+  background-color: #1b5e20 !important;
+  color: white !important;
+  vertical-align: middle;
+   padding-block: 20px;
+}
+
+/* Full row hover effect */
+.table-hover tbody tr:hover {
+  background-color: #f2f2f2 !important;
+}
+
+
+.searchInput{
+ width: 400px;
+            padding: 10px;
+            border: none;
+            outline: none;
+            border-radius: 10px;
+            border: 1px solid #707070;
+}
+
+#scrollbar1::-webkit-scrollbar-track {
+  border-radius: 8px;
+  background-color: #e7e7e7;
+  border: 1px solid #cacaca;
+}
+
+#scrollbar1::-webkit-scrollbar-thumb {
+  border-radius: 8px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+  background-color: rgb(203, 203, 203);
+}
+
+.button-container {
+  width: 81%;
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 30px;
+  background-color: white;
+}
+
+.button-container button {
+  /* background-color: #F5F5F5; */
+  color: #606060;
+  border: none;
+  background-color: white;
+  width: 25%;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.button-container button.active-btn {
+  /* background-color: #3F789B; */
+  /* color: white; */
+  border-bottom: 2px solid #3f789b;
+  font-weight: bold;
+  color: #2e4765;
+  margin-top: 5px;
+}
+.dropdown-toggle .fas {
+  margin-left: 5px;
+  /* Add any other custom styles here */
+}
+
+
+
+.custom-spinner {
+  border-color:#1b5e20;
+  border-right-color: transparent;
+  width: 70px;
+  height: 70px;
+}
+
+.custom-scroll {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE 10+ */
+}
+
+.custom-scroll::-webkit-scrollbar {
+  display: none; /* Chrome, Safari */
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
+
+.activeAdmin{
+  background-color: #1b5e20; 
+  border-radius: 10px;    
+    width: 150px;
+  height: 42px;
+   color: white;
+  font-weight: 500;
+   font-size: 14px;
+  border: none;
+   display: flex;
+   justify-content: center;
+   align-items: center;
+    cursor: pointer;
+}
+.InactiveAdmin{
+ border: 2px solid  #1b5e20; 
+  border-radius: 10px; 
+   background-color: white;   
+   width: 150px;
+   height: 42px;
+   color: #1b5e20;
+  font-weight: 500;
+   font-size: 14px;
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   cursor: pointer;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
+
+
+th{
+  //  background-color:  blue;
+    padding-inline: 20px;
+    text-align: left;
+      // text-align: center;
+ }
+ td{
+  text-align: left;
+   padding-inline: 20px;
+   vertical-align: middle;
+        //  text-align: center;
+ }
+  
+   input:focus{
+      border: 1px solid #1b5e20 !important;
+   }
+
+ 
+
+th{
+  //  background-color:  blue;
+    padding-inline: 20px;
+    text-align: left;
+ }
+ td{
+  text-align: left;
+   padding-inline: 20px;
+   vertical-align: middle;
+ }
+ .table-responsive {
+  overflow-x: auto;
+  width: 100%;
+}
+
+.my-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+@media screen and (max-width: 768px) {
+  .my-table thead {
+    display: none;
+  }
+
+  .my-table, .my-table tbody, .my-table tr, .my-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .my-table tr {
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    padding: 10px;
+  }
+
+  .my-table td {
+    text-align: right;
+    padding-left: 50%;
+    position: relative;
+  }
+
+  .my-table td::before {
+    content: attr(data-label);
+    position: absolute;
+    left: 15px;
+    top: 10px;
+    font-weight: bold;
+    text-align: left;
+  }
+  
+}
+
+  
+
+@media screen and (max-width: 576px) {
+
+.searchInput{
+ width: 90vw;
+            padding: 10px;
+            border: none;
+            outline: none;
+            border-radius: 10px;
+            border: 1px solid #707070;
+             position: relative;
+              left: -10px;
+}
+
+}
+
+
+

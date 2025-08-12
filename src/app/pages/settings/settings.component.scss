@@ -1,0 +1,233 @@
+// @import '~ckeditor4/build/contents.css';
+.cke_notification_warning {
+    background: #c83939;
+    border: 1px solid #902b2b;
+    display: none !important;
+    z-index: 0;
+     position: absolute;
+    
+}
+
+
+
+.cke_notifications_area {
+    pointer-events: none !important;
+    display: none !important;
+    z-index: 0;
+    position: absolute;
+}
+
+.cke_notification {
+    display: none  !important;
+    z-index: 0;
+    position: absolute;
+}
+
+.custom-spinner {
+    border-color: #1E6D99;
+    border-right-color: transparent;
+    width: 70px;
+    height: 70px;
+  }
+
+
+  .cke_dialog, .cke_tooltip {
+    z-index: 0 !important; /* Adjust this value as needed */
+  }
+  
+  ::ng-deep .custom-editor .ck-editor__editable_inline {
+  min-height: 300px; /* or any height you want */
+  max-height: 500px;
+  height: 300px;
+}
+
+::ng-deep .custom-editor .ck-editor__editable {
+  min-height: 300px;
+}
+
+::ng-deep .custom-editor .ck-editor__main {
+  width: 100%; // or a fixed width like 700px;
+}
+
+
+
+/* .scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+} */
+.form-control, .is-focused .form-control{
+  background-image: none;
+}
+
+#scrollbar1::-webkit-scrollbar {
+  width: 16px;
+}
+@import '~@angular/material/prebuilt-themes/indigo-pink.css';
+
+#scrollbar1::-webkit-scrollbar-track {
+  border-radius: 8px;
+  background-color: #e7e7e7;
+  border: 1px solid #cacaca;
+}
+
+#scrollbar1::-webkit-scrollbar-thumb {
+  border-radius: 8px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+  background-color: rgb(203, 203, 203);
+}
+
+.button-container {
+  width: 81%;
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 30px;
+  background-color: white;
+}
+
+.button-container button {
+  /* background-color: #F5F5F5; */
+  color: #606060;
+  border: none;
+  background-color: white;
+  width: 25%;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.button-container button.active-btn {
+  /* background-color: #3F789B; */
+  /* color: white; */
+  border-bottom: 2px solid #3f789b;
+  font-weight: bold;
+  color: #2e4765;
+  margin-top: 5px;
+}
+.dropdown-toggle .fas {
+  margin-left: 5px;
+  /* Add any other custom styles here */
+}
+
+
+
+.custom-spinner {
+  border-color: black;
+  border-right-color: transparent;
+  width: 70px;
+  height: 70px;
+}
+
+.custom-scroll {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE 10+ */
+}
+
+.custom-scroll::-webkit-scrollbar {
+  display: none; /* Chrome, Safari */
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
+
+.activeAdmin{
+  background-color: black; 
+  border-radius: 10px;    
+    width: 150px;
+  height: 42px;
+   color: white;
+  font-weight: 500;
+   font-size: 14px;
+  border: none;
+   display: flex;
+   justify-content: center;
+   align-items: center;
+    cursor: pointer;
+}
+.InactiveAdmin{
+ border: 2px solid  black; 
+  border-radius: 10px; 
+   background-color: white;   
+   width: 150px;
+   height: 42px;
+   color: black;
+  font-weight: 500;
+   font-size: 14px;
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   cursor: pointer;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
+
+
+th{
+  //  background-color:  blue;
+    padding-inline: 20px;
+    text-align: left;
+ }
+ td{
+  text-align: left;
+   padding-inline: 20px;
+   vertical-align: middle;
+ }
+  
+ ::ng-deep .editor-pp .ck-editor__main {
+  width: 100%; // full width
+  max-width: 700px; // optional limit
+}
+
+::ng-deep .editor-tnc .ck-editor__main {
+  width: 100%;
+  max-width: 600px; // different width
+}
+
+::ng-deep .ck-editor__editable_inline {
+  min-height: 300px;
+}
+.settingMian-container{
+   display: flex;
+    flex-wrap: wrap;
+}
+
+
+
+.saveBtn {
+  cursor: pointer;
+  border: 1px solid #1b5e20;
+  background: white;
+color: #1b5e20 ;
+  font-weight: 600;
+  width: 100px;
+  padding: 10px;
+  border-radius: 8px;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.saveBtn:hover {
+  background-color: rgba(76, 175, 80, 0.9) !important; /* Light green with 20% opacity */
+  box-shadow: 0 0 10px rgba(76, 175, 80, 0.3) !important; /* Optional glow effect */
+   color: white ;
+}
+
+
+
+@media screen and (max-width: 576px) {
+.settingMian-container{
+   display: flex;
+    flex-wrap: wrap;
+     flex-direction: column;
+   overflow: visible;
+}
+
+}

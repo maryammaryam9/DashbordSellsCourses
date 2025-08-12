@@ -1,0 +1,436 @@
+<div class="container-fluid py-2" style="height: vh; overflow-y: none">
+  <div
+    class="custom-scroll"
+    style="background-color: white; border-radius: 46px; height: 78vh"
+  >
+    <div
+      style="
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+        flex-wrap: wrap;
+        padding: 0px;
+        margin: 0px;
+      "
+    >
+      <div
+        style="
+          color: #1b5e20;
+          font-weight: 500;
+          font-size: 24px;
+          margin-left: 10px;
+        "
+      >
+        Orders
+      </div>
+    </div>
+    <div
+      class="my-4"
+      style="
+        display: flex;
+        gap: 20px;
+        margin-top: 24px !important ;
+        margin-bottom: 1.8rem !important;
+        margin-left: 2px;
+        flex-wrap: wrap;
+      "
+    >
+      <div style="margin-inline: 10px">
+        <input
+          class="searchInput"
+          type="search"
+          [(ngModel)]="searchItem"
+          placeholder="Search  Orders"
+        />
+      </div>
+    </div>
+
+    <div
+      *ngIf="isLoading == true"
+      class="d-flex justify-content-center align-items-center text-center ;"
+      style="height: 75vh"
+    >
+      <!-- <img src="/assets/loaderpic.gif" style="height: 15vh" /> -->
+      <div class="spinner-border text-info custom-spinner" role="status">
+        <!-- <span class="sr-only">Loading...</span> -->
+      </div>
+    </div>
+
+    <div *ngIf="masterOrderList.length == 0 && isLoading == false">
+      <div
+        style="
+          height: 420px;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+        "
+      >
+        <p style="padding: 0px; margin: 0px; font-weight: 600">
+          Not Found Anything
+        </p>
+      </div>
+    </div>
+
+    <div
+      class="custom-scroll mx-1"
+      *ngIf="isLoading == false && masterOrderList.length > 0"
+      style="
+        width: 100%;
+        border: 1px solid #1b5e20;
+        margin-top: 10px;
+        height: 76%;
+
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      "
+    >
+      <div>
+        <table class="table table-hover table-borderless table-responsive">
+          <thead
+            class="thead-light"
+            style="
+              background-color: #1b5e20;
+              color: white;
+              border-radius: 10px;
+              height: 60px;
+              vertical-align: middle;
+            "
+          >
+            <th style="width: 25%">#</th>
+            <!-- <th style="width: 25%">Img</th> -->
+            <!-- <th style="width: 25%">Name</th> -->
+            <!-- <th style="width: 25%">Desc</th> -->
+            <!-- <th style="width: 25%">Price</th> -->
+            <!-- <th style="width: 25%">Qty</th> -->
+            <th style="width: 25%">userName</th>
+            <th style="width: 25%">Date</th>
+
+            <!-- <th style="width: 25%">CategoryName</th> -->
+            <th style="width: 25%">Course</th>
+            <th style="width: 25%">Status</th>
+            <th style="width: 25%" class="text-end">Actions</th>
+          </thead>
+          <tbody>
+            <tr
+              style="align-items: center; border-bottom: 1px solid #1b5e20"
+              *ngFor="let item of filteredOrders(); index as i"
+            >
+              <td>{{ i + 1 }}</td>
+              <!-- <td>
+                <div class="d-flex" *ngIf="item.image">
+                  <div
+                    class="d-flex justify-content-center align-items-center"
+                    style="
+                      height: 30px;
+                      width: 30px;
+                      background-color: rgb(234, 234, 234);
+                    "
+                  >
+                    <img
+                      [src]="url + item.image"
+                      width="50px"
+                      height="50px"
+                      alt=""
+                    />
+                  </div>
+                </div>
+                <img
+                  *ngIf="!item.image"
+                  src="assets/thumbnail.png"
+                  width="30px"
+                  height="30px"
+                  alt=""
+                />
+              </td> -->
+
+              <!-- <td>{{ item.name ? item.name : "-" }}</td>
+
+              <td>{{ item.desc ? item.desc : "-" }}</td>
+              <td>{{ item.price ? item.price : "-" }}</td>
+              <td>{{ item.qty ? item.qty : "-" }}</td> -->
+              <td>{{ item.userId.name ? item.userId.name : "-" }}</td>
+              <td style="width: 16.66%">
+                {{ item.date ? (item.date | date : "dd/MM/yyyy") : "-" }}
+              </td>
+              <td>
+                <button
+                  (click)="openProduct(item)"
+                  data-bs-toggle="modal"
+                  data-bs-target="#productmodel"
+                  type="button"
+                  style="
+                    background-color: #1b5e20;
+                    border-radius: 10px;
+                    width: 100px;
+                    height: 42px;
+                    font-size: 13px;
+                    border: none;
+                    color: white;
+                  "
+                >
+                  Course
+                </button>
+              </td>
+              <!-- <td>{{ item.catId.name ? item.catId.name : "-" }}</td>
+              <td>{{ item.productId.name ? item.productId.name : "-" }}</td> -->
+              <td>
+                <span
+                  [ngClass]="{
+                    'text-success': item.status === '1',
+                    'text-warning': item.status === '0',
+                    'text-danger': item.status === '2'
+                  }"
+                >
+                  {{
+                    item.status === "0"
+                      ? "unPiad"
+                      : item.status === "1"
+                      ? "Paid"
+                      : item.status === "2"
+                      ? "Canceled"
+                      : ""
+                  }}
+                </span>
+              </td>
+
+              <td style="display: flex; gap: 10px">
+                <button
+                  data-bs-toggle="modal"
+                  data-bs-target="#exampleModalRef"
+                  class="btn btn-sm"
+                  (click)="updateOrder(item)"
+                >
+                  <img
+                    style="width: 30px; height: 30px; object-fit: cover"
+                    src="../../../assets/edit.png"
+                    alt=""
+                  />
+                </button>
+                <button class="btn btn-sm" (click)="deleteOrder(item)">
+                  <img
+                    style="width: 30px; height: 30px; object-fit: cover"
+                    src="../../../assets/delete.png"
+                    alt=""
+                  />
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div *ngIf="filteredOrders().length == 0 && isLoading == false">
+          <div
+            style="
+              height: 420px;
+              display: flex;
+              justify-content: center;
+              align-items: center;
+            "
+          >
+            <p style="padding: 0px; margin: 0px; font-weight: 600">
+              Not Found Anything
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div
+  class="modal fade"
+  data-bs-backdrop="false"
+  id="exampleModalRef"
+  #exampleModalRef
+  tabindex="-1"
+  aria-labelledby="exampleModalLabel"
+  aria-hidden="true"
+>
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div
+        class="modal-header"
+        style="
+          background-color: #1b5e20;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+        "
+      >
+        <h5
+          class="modal-title"
+          id="exampleModalLabel"
+          style="
+            font-size: 16px;
+            font-weight: 500;
+            color: white;
+            padding: 0px;
+            margin: 0px;
+          "
+        >
+          {{ "Update Order" }}
+        </h5>
+        <button
+          (click)="resetform()"
+          type="button"
+          class="btn-close btn-close-white"
+          data-bs-dismiss="modal"
+          aria-label="Close"
+        ></button>
+      </div>
+      <div class="modal-body">
+        <form autocomplete="off">
+          <div class="mb-3">
+            <label for="status" class="form-label">Status</label>
+            <select
+              class="form-select custom-black-focus"
+              id="status"
+              [(ngModel)]="order.status"
+              name="status"
+            >
+              <option [value]="1">Paid</option>
+              <option [value]="0">UnPaid</option>
+              <option [value]="2">Cancelled</option>
+            </select>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button
+          (click)="resetform()"
+          type="button"
+          style="
+            background-color: #1b5e20;
+            border-radius: 10px;
+            width: 70px;
+            height: 42px;
+            font-size: 13px;
+            border: none;
+            color: white;
+          "
+          data-bs-dismiss="modal"
+        >
+          Close
+        </button>
+        <button
+          (click)="saveOrder()"
+          type="button"
+          style="
+            background-color: #1b5e20;
+            border-radius: 10px;
+            width: 150px;
+            height: 42px;
+            font-size: 13px;
+            border: none;
+            color: white;
+          "
+        >
+          {{ "Update Order" }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+<!--  this is  User products  -->
+<div
+  class="modal fade"
+  data-bs-backdrop="false"
+  id="productmodel"
+  #exampleModalRef
+  tabindex="-1"
+  aria-labelledby="exampleModalLabel"
+  aria-hidden="true"
+>
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div
+        class="modal-header"
+        style="
+          background-color: #1b5e20;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+        "
+      >
+        <h5
+          class="modal-title"
+          id="exampleModalLabel"
+          style="
+            font-size: 16px;
+            font-weight: 500;
+            color: white;
+            padding: 0px;
+            margin: 0px;
+          "
+        >
+          {{ " Course Details" }}
+        </h5>
+        <button
+          type="button"
+          class="btn-close btn-close-white"
+          data-bs-dismiss="modal"
+          aria-label="Close"
+        ></button>
+      </div>
+      <div class="modal-body">
+        <form autocomplete="off">
+          <table
+            class="table table-hover table-borderless table-responsive w-100"
+            style="width: 100%"
+          >
+            <thead>
+              <tr>
+                <th class="custom-th" style="width: 12.5%">#</th>
+                <!-- <th class="custom-th" style="width: 12.5%">Img</th> -->
+                <th class="custom-th" style="width: 12.5%">Name</th>
+
+                <th class="custom-th" style="width: 12.5%">Desc</th>
+                <th class="custom-th" style="width: 12.5%">Price</th>
+
+                <th class="custom-th" style="width: 12.5%">Category</th>
+                <th class="custom-th" style="width: 12.5%">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr
+                *ngFor="let item of productList; index as i"
+                style="border-bottom: 1px solid #1b5e20"
+              >
+                <td>{{ i + 1 }}</td>
+
+                <td>{{ item.name || "-" }}</td>
+
+                <td class="ellipsis-cell">{{ item.desc || "-" }}</td>
+                <!-- <td>{{ item.price || "-" }}</td> -->
+                <td style="width: 16.66%">
+                  {{
+                    item.price
+                      ? (item.price % 1 === 0
+                          ? item.price
+                          : item.price.toFixed(2)) + " $"
+                      : "-"
+                  }}
+                </td>
+
+                <td>{{ item.catId.name || "-" }}</td>
+
+                <td>
+                  <span
+                    [ngClass]="{
+                      'text-success': item.status === '1',
+                      'text-danger': item.status === '0'
+                    }"
+                  >
+                    {{ item.status === "1" ? "Active" : "Inactive" }}
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

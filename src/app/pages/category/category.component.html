@@ -1,0 +1,404 @@
+<div class="container-fluid py-2" style="height: 78vh; overflow-y: none">
+  <div class="custom-scroll" style="height: 78vh">
+    <div
+      style="
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+        flex-wrap: wrap;
+        padding: 0px;
+        margin: 0px;
+      "
+    >
+      <div
+        style="
+          color: #1b5e20;
+          font-weight: 500;
+          font-size: 24px;
+          margin-left: 10px;
+        "
+      >
+        Categories
+      </div>
+
+      <div>
+        <button
+          (click)="addscreen()"
+          type="button"
+          class="btn btn-primary"
+          data-bs-toggle="modal"
+          data-bs-target="#exampleModal"
+          style="
+            background-color: #1b5e20;
+            border-radius: 10px;
+            width: 150px;
+            height: 42px;
+            font-size: 13px;
+            border: none;
+          "
+        >
+          <span style="color: white; font-weight: 500; font-size: 15px"
+            >Add Category
+          </span>
+        </button>
+      </div>
+    </div>
+    <div
+      class="my-4"
+      style="
+        display: flex;
+        gap: 20px;
+        margin-top: 24px !important ;
+        margin-bottom: 1.8rem !important;
+        margin-left: 2px;
+        flex-wrap: wrap;
+      "
+    >
+      <div
+        [ngClass]="{
+          active: isActive,
+          Inactive: !isActive
+        }"
+        (click)="Active()"
+      >
+        Active Category
+      </div>
+      <div
+        [ngClass]="{
+          active: !isActive,
+          Inactive: isActive
+        }"
+        (click)="InActive()"
+      >
+        InActive Category
+      </div>
+
+      <div style="margin-inline: 10px">
+        <input
+          class="searchInput"
+          type="search"
+          [(ngModel)]="search"
+          placeholder="Search  Categories"
+        />
+      </div>
+    </div>
+
+    <div
+      *ngIf="isLoading == true"
+      class="d-flex justify-content-center align-items-center text-center ;"
+      style="height: 75vh"
+    >
+      <!-- <img src="/assets/loaderpic.gif" style="height: 15vh" /> -->
+      <div class="spinner-border text-info custom-spinner" role="status">
+        <!-- <span class="sr-only">Loading...</span> -->
+      </div>
+    </div>
+
+    <div *ngIf="masterCategories.length == 0 && isLoading == false">
+      <div
+        style="
+          height: 420px;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+        "
+      >
+        <p style="padding: 0px; margin: 0px; font-weight: 600">
+          Not Found Anything
+        </p>
+      </div>
+    </div>
+
+    <div
+      class="custom-scroll"
+      *ngIf="isLoading == false && masterCategories.length > 0"
+      style="
+        width: 100%;
+        border: 1px solid #1b5e20;
+        margin-top: 10px;
+        height: 75%;
+
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      "
+    >
+      <div>
+        <table class="table table-hover table-borderless table-responsive">
+          <thead
+            class="thead-light"
+            style="
+              background-color: #1b5e20;
+              color: white;
+              border-radius: 10px;
+              height: 60px;
+              vertical-align: middle;
+              margin-inline: 20px !important;
+            "
+          >
+            <th style="width: 25%">#</th>
+            <th style="width: 25%">Img</th>
+            <th style="width: 25%">Name</th>
+            <th style="width: 25%">Description</th>
+            <th style="width: 25%">Status</th>
+            <th style="width: 25%" class="text-end">Actions</th>
+          </thead>
+          <tbody>
+            <tr
+              *ngFor="let item of filteredCategory(); index as i"
+              style="align-items: center; border-bottom: 1px solid #1b5e20"
+            >
+              <td>{{ i + 1 }}</td>
+              <td>
+                <div class="d-flex" *ngIf="item.image">
+                  <div
+                    class="d-flex justify-content-center align-items-center"
+                    style="
+                      height: 30px;
+                      width: 30px;
+                      background-color: rgb(234, 234, 234);
+                    "
+                  >
+                    <img
+                      [src]="url + item.image"
+                      width="50px"
+                      height="50px"
+                      alt=""
+                    />
+                  </div>
+                </div>
+                <img
+                  *ngIf="!item.image"
+                  src="assets/thumbnail.png"
+                  width="30px"
+                  height="30px"
+                  alt=""
+                />
+              </td>
+              <td>{{ item.name ? item.name : "-" }}</td>
+              <td class="ellipsis-cell">{{ item.desc ? item.desc : "-" }}</td>
+              <td>
+                <span
+                  [ngClass]="{
+                    'text-success': item.status === '1',
+                    'text-danger': item.status === '0'
+                  }"
+                >
+                  {{ item.status === "1" ? "Active" : "Inactive" }}
+                </span>
+              </td>
+              <td style="display: flex; margin-bottom: 0px" class="text-end">
+                <button
+                  class="btn btn-sm"
+                  data-bs-toggle="modal"
+                  data-bs-target="#exampleModal"
+                  (click)="updateCategory(item)"
+                >
+                  <!-- <i class="bi bi-pencil-fill"></i> -->
+                  <img
+                    src="../../../assets/edit.png"
+                    style="width: 30px; height: 30px; object-fit: cover"
+                    alt=""
+                  />
+                </button>
+                <button class="btn btn-sm" (click)="deleteCategory(item)">
+                  <img
+                    style="width: 30px; height: 30px; object-fit: cover"
+                    src="../../../assets/delete.png"
+                    alt=""
+                  />
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div *ngIf="filteredCategory().length == 0 && isLoading == false">
+          <div
+            style="
+              height: 420px;
+              display: flex;
+              justify-content: center;
+              align-items: center;
+            "
+          >
+            <p style="padding: 0px; margin: 0px; font-weight: 600">
+              Not Found Anything
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal -->
+<div
+  class="modal fade"
+  id="exampleModal"
+  #exampleModalRef
+  data-bs-backdrop="false"
+  tabindex="-1"
+  aria-labelledby="exampleModalLabel"
+  aria-hidden="true"
+>
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header" style="background-color: #1b5e20; color: white">
+        <h5
+          class="modal-title"
+          id="exampleModalLabel"
+          style="font-size: 16px; font-weight: 500; margin: 0px; padding: 0px"
+        >
+          {{ iscreate ? "Create Category" : "Update Category" }}
+        </h5>
+        <button
+          (click)="resetform()"
+          type="button"
+          class="btn-close btn-close-white"
+          data-bs-dismiss="modal"
+          aria-label="Close"
+          style="color: white !important"
+        ></button>
+      </div>
+      <div class="modal-body">
+        <form autocomplete="off">
+          <div class="d-flex justify-content-center">
+            <div class="row tw-justify-center tw-flex tw-items-center">
+              <div class="form-group">
+                <div
+                  *ngIf="category.image !== ''"
+                  style="
+                    height: 100px;
+                    width: 100px;
+                    background-color: #f4f3ef;
+                    border-radius: 10px;
+                    cursor: pointer;
+                    margin-top: 20px;
+                    cursor: pointer;
+                  "
+                >
+                  <img
+                    (click)="addImage()"
+                    style="border-radius: 10px; cursor: pointer"
+                    [src]="url + category.image"
+                    height="100"
+                    width="100"
+                  />
+                </div>
+                <div
+                  *ngIf="category.image == ''"
+                  style="
+                    height: 100px;
+                    width: 100px;
+                    background-color: #f4f3ef;
+                    border-radius: 10px;
+                    cursor: pointer;
+                    margin-top: 20px;
+                  "
+                  (click)="addImage()"
+                >
+                  <div
+                    class="d-flex justify-content-center"
+                    style="padding-top: 10px"
+                  >
+                    <img
+                      style="
+                        height: 80px;
+                        background-color: #f4f3ef;
+                        border-radius: 10px;
+                        cursor: pointer;
+                      "
+                      src="assets/thumbnail.png"
+                    />
+                  </div>
+                </div>
+                <input
+                  type="file"
+                  style="
+                    cursor: pointer;
+                    display: none !important ;
+                    width: 100%;
+                  "
+                  id="addImage"
+                  required
+                  placeholder="Choose File"
+                  (change)="upload($event)"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="name" class="form-label">Name</label>
+            <input
+              type="text"
+              class="form-control custom-black-focus"
+              id="name"
+              [(ngModel)]="category.name"
+              name="name"
+            />
+          </div>
+
+          <div class="mb-3">
+            <label for="desc" class="form-label">Description</label>
+            <textarea
+              class="form-control custom-black-focus"
+              id="desc"
+              [(ngModel)]="category.desc"
+              name="desc"
+              rows="4"
+            ></textarea>
+          </div>
+
+          <div class="mb-3">
+            <label for="status" class="form-label">Status</label>
+            <select
+              class="form-select custom-black-focus"
+              id="status"
+              [(ngModel)]="category.status"
+              name="status"
+            >
+              <option [value]="1">Active</option>
+              <option [value]="0">Inactive</option>
+            </select>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button
+          (click)="resetform()"
+          type="button"
+          style="
+            background-color: #1b5e20;
+            border-radius: 10px;
+            width: 70px;
+            height: 42px;
+            font-size: 13px;
+            border: none;
+            color: white;
+          "
+          data-bs-dismiss="modal"
+        >
+          Close
+        </button>
+        <button
+          (click)="createCategory()"
+          type="button"
+          style="
+            background-color: #1b5e20;
+            border-radius: 10px;
+            width: 130px;
+            height: 42px;
+            font-size: 13px;
+            border: none;
+            color: white;
+          "
+        >
+          {{ iscreate ? "Create Category" : "Update Category" }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

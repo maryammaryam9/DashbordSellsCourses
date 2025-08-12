@@ -1,0 +1,49 @@
+/* For Chrome, Edge, Safari */
+::-webkit-scrollbar {
+  width: 0px;
+  height: 0px;
+}
+
+/* Optional: hide the scrollbar track */
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Optional: hide the scrollbar thumb */
+::-webkit-scrollbar-thumb {
+  background: transparent;
+}
+
+
+.modal-backdrop {
+  display: none !important;
+}
+
+
+
+.modal-backdrop {
+  z-index: 1040 !important; /* Modal ka z-index 1055 hota hai, to isse neeche rakhna zaroori hai */
+}
+
+.modal-backdrop {
+  --bs-backdrop-zindex: 1040;
+  z-index: var(--bs-backdrop-zindex) !important;
+}
+
+.modal-backdrop,
+.modal-backdrop.show {
+  display: none !important;
+}
+
+.modal-backdrop,
+.modal-backdrop.show {
+  z-index: 0 !important;
+}
+
+
+/* styles.css or app.css */
+.modal-backdrop,
+.modal-backdrop.show {
+  display: none !important;
+  z-index: 0 !important;
+}

@@ -1,0 +1,205 @@
+.profile-card {
+ width: 63%;
+  margin: auto;
+  background-color: #1c1c1c;
+  color: #ffffff;
+  border-radius: 15px;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.05);
+}
+
+.profile-main-container{
+   margin-top: 40px;
+}
+.profile-avatar img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.profile-pic {
+  height: 100px;
+  width: 100px;
+  background-color: #f4f3ef;
+  border-radius: 10px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.profile-container {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 20px;
+   width: 100%;
+  
+//   background: #f5f6fa;
+}
+
+.card,
+.card-header,
+button.logout-btn,
+button.edit-btn {
+  border: none !important;
+  box-shadow: none !important; /* Optional: also removes shadow if any */
+}
+
+.profile-card {
+ 
+ padding: 0px;
+  margin: 0px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+
+  .card-header {
+    background-color:#1b5e20;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+
+    h3 {
+      margin: 0;
+    }
+
+    .logout-btn {
+      background: white;
+      color: #1b5e20;
+      border: none;
+      padding: 6px 15px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+  }
+
+
+
+
+
+  
+  .card-body {
+    padding: 30px;
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px dotted #aaa;
+      margin-bottom: 30px;
+      padding-bottom: 10px;
+
+      .label, .value {
+        color: #555;
+        font-size: 16px;
+      }
+    }
+
+    .edit-btn-container {
+      text-align: center;
+
+      .edit-btn {
+        background-color: black;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        padding: 10px 20px;
+        cursor: pointer;
+      }
+    }
+  }
+}
+.label{
+  padding-inline: 15px;
+  margin: 0px;
+}
+.value{
+   padding-inline: 15px;
+  margin: 0px;
+}
+.profile-image-card {
+  margin-left: 20px;
+  margin-top: 20px;
+ width: 30%;
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  .profile-image {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0px 8px 24px rgba(0, 0, 0, 0.2);
+  }
+}
+
+
+.logout-btn{
+  cursor: pointer;
+  border: 1px solid #1b5e20;
+  background: white;
+ color: #1b5e20 ;
+    padding-block: 10px !important;
+  font-weight: 600;
+  width: 100px;
+  padding: 10px;
+  border-radius: 8px;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.logout-btn:hover {
+  background-color: rgba(76, 175, 80, 0.9) !important; /* Light green with 20% opacity */
+  box-shadow: 0 0 10px rgba(76, 175, 80, 0.3) !important; /* Optional glow effect */
+   color: white  !important;
+}
+
+
+
+@media (max-width: 768px) {
+  .profile-container {
+    flex-direction: column;
+    align-items: center;
+
+  }
+.margintop{
+  margin-top: 80px;
+}
+  .profile-image-card {
+    margin-left: 0;
+  }
+
+  .profile-card {
+    max-width: 100%;
+  }
+  .widthcard{
+     width: 100%;
+  }
+}
+
+
+
+@media (max-width:576px) {
+
+.profile-main-container{
+ margin-top: 0px;
+  margin: auto;
+}
+.label{
+  padding: 0px;
+  margin: 0px;
+}
+.value{
+  padding: 0px;
+  margin: 0px;
+}
+.flex-container{
+padding-inline: 20px;
+}
+
+
+}
+
